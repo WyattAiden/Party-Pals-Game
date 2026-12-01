@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/UI Scenes/StartScreen.unity
     guid: 2a379131e955a094c8fe797683bb4648
   - enabled: 1
+    path: Assets/Scenes/UI Scenes/Settings.unity
+    guid: 9028a0d2cbf5d0c4dba0b66470cef2d7
+  - enabled: 1
     path: Assets/Scenes/Game Levels/WarLevel.unity
     guid: 33c2144f82130f947bc377bde4ccc68f
   - enabled: 1

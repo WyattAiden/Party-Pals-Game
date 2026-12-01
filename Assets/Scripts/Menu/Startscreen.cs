@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -6,21 +5,22 @@ using UnityEngine.SceneManagement;
 
 public class Startscreen : MonoBehaviour
 {
-
-    private void Update()
+    private void RegisterPlayer()
     {
-        foreach (var gamepad in Gamepad.all)
+        Gamepad pad = Gamepad.current;
+
+        if (pad == null)
         {
-            if (gamepad.buttonSouth.wasPressedThisFrame)
-            {
-                GameSettings.Players.Clear();
-                GameSettings.ResetMatch();
-                GameSettings.AddPlayer("Gamepad", gamepad);
-                LoadSceneByName("PlayerReady");
-                return;
-            }
+
+            return;
         }
+
+        GameSettings.Players.Clear();
+        GameSettings.ResetMatch();
+        GameSettings.AddPlayer("Gamepad", pad);
     }
+
+
 
 
     // Load scene by its exact string name
@@ -35,8 +35,21 @@ public class Startscreen : MonoBehaviour
         SceneManager.LoadScene(sceneIndex);
     }
 
-    
+
+    public void PressStart()
+    {
+        RegisterPlayer();
+        LoadSceneByName("PlayerReady");
+
+    }
+
+    public void PressOptions()
+    {
+        RegisterPlayer();
+        LoadSceneByName("Settings");
+    }
 }
+
 
 
 
