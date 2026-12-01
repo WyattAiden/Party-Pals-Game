@@ -28,6 +28,15 @@ public class CartMover : MonoBehaviour
     private Vector3 startPosition;
     private bool hasDirection;
 
+    // Optional: when a path is set, the cart follows the rails instead of rolling straight.
+    private Vector3[] path;
+    private float[] pathDistances;
+    private float pathLength;
+    private float distanceAlongPath;
+
+    // Bottom-centre of the cart model, relative to the cart's pivot (filled in by SetUpHitbox)
+    private Vector3 modelBottomCentre;
+
     // Each player only gets hit once per cart
     private readonly HashSet<Health> alreadyHit = new HashSet<Health>();
 
@@ -37,6 +46,69 @@ public class CartMover : MonoBehaviour
         direction = newDirection.normalized;
         speed = newSpeed;
         hasDirection = true;
+    }
+
+    // Called by CannonBallSpawn when its spawn point has a CartTrackPath.
+    // The cart rides along the points (tops of the rails) and is destroyed at the end.
+    public void SetPath(Vector3[] points, float newSpeed)
+    {
+        if (points == null || points.Length < 2)
+            return;
+
+        path = points;
+        speed = newSpeed;
+        hasDirection = true;
+
+        pathDistances = new float[points.Length];
+        for (int i = 1; i < points.Length; i++)
+            pathDistances[i] = pathDistances[i - 1] + Vector3.Distance(points[i - 1], points[i]);
+        pathLength = pathDistances[points.Length - 1];
+
+        distanceAlongPath = 0f;
+        PlaceOnPath();
+    }
+
+    private void MoveAlongPath()
+    {
+        distanceAlongPath += speed * Time.deltaTime;
+
+        // Destroy the cart once it reaches the end of the track
+        if (distanceAlongPath >= pathLength)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        PlaceOnPath();
+    }
+
+    // Puts the cart on the rails at the current distance, facing along the track
+    private void PlaceOnPath()
+    {
+        Vector3 point = PointOnPath(distanceAlongPath);
+
+        // Look a little behind and ahead so the cart turns smoothly through bends
+        Vector3 tangent = PointOnPath(distanceAlongPath + 0.75f) - PointOnPath(distanceAlongPath - 0.75f);
+        if (tangent.sqrMagnitude > 0.0001f)
+        {
+            direction = tangent.normalized;
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
+
+        transform.position = point - transform.rotation * modelBottomCentre;
+    }
+
+    private Vector3 PointOnPath(float distance)
+    {
+        distance = Mathf.Clamp(distance, 0f, pathLength);
+
+        int i = 1;
+        while (i < path.Length - 1 && pathDistances[i] < distance)
+            i++;
+
+        float segmentLength = pathDistances[i] - pathDistances[i - 1];
+        float t = segmentLength > 0.0001f ? (distance - pathDistances[i - 1]) / segmentLength : 0f;
+        return Vector3.Lerp(path[i - 1], path[i], t);
     }
 
     private void Awake()
@@ -55,6 +127,12 @@ public class CartMover : MonoBehaviour
 
     private void Update()
     {
+        if (path != null)
+        {
+            MoveAlongPath();
+            return;
+        }
+
         transform.position += direction * speed * Time.deltaTime;
 
         // Destroy the cart once it has gone far enough
@@ -119,6 +197,8 @@ public class CartMover : MonoBehaviour
             }
         }
 
+        modelBottomCentre = new Vector3(localBounds.center.x, localBounds.min.y, localBounds.center.z);
+
         BoxCollider hitbox = gameObject.AddComponent<BoxCollider>();
         hitbox.isTrigger = true;
         hitbox.center = localBounds.center;
@@ -134,6 +214,14 @@ public class CartMover : MonoBehaviour
     // Shows the cart's path in the Scene view when it is selected
     private void OnDrawGizmosSelected()
     {
+        if (path != null)
+        {
+            Gizmos.color = Color.yellow;
+            for (int i = 1; i < path.Length; i++)
+                Gizmos.DrawLine(path[i - 1], path[i]);
+            return;
+        }
+
         Vector3 from = Application.isPlaying ? startPosition : transform.position;
         Vector3 dir = Application.isPlaying ? direction : transform.forward;
         Gizmos.color = Color.yellow;
