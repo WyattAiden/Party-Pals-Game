@@ -19,7 +19,7 @@ MonoBehaviour:
   heldModelPrefab: {fileID: 0}
   heldModelOffset: {x: 0, y: 0, z: 0}
   projectilePrefab: {fileID: 3221777380641542019, guid: 70a3116861c107045ab50e613b232b21, type: 3}
-  startingAmmo: 8
+  startingAmmo: 5
   fireCooldown: 0.45
   projectilesPerShot: 1
   spreadAngle: 0

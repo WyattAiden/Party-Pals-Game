@@ -14,12 +14,18 @@ public class AreaBlastOnHit : MonoBehaviour, IProjectileHitEffect
     [Tooltip("Visual only (must not deal damage itself).")]
     [SerializeField] private GameObject burstEffectPrefab;
     [SerializeField] private float effectLifetime = 2f;
+    [Tooltip("Briefly show a ring on the ground the size of the blast when it goes off.")]
+    [SerializeField] private bool flashRadius = false;
+    [SerializeField] private Color flashColor = new Color(1f, 0.35f, 0.1f, 0.9f);
+
+    public float Radius => radius;
 
     public void OnProjectileHit(Collider target, GameObject owner, Vector3 fromPosition)
     {
         Vector3 center = transform.position;
         if (burstEffectPrefab != null)
             Destroy(Instantiate(burstEffectPrefab, center, Quaternion.identity), effectLifetime);
+        if (flashRadius) BlastRadiusIndicator.Flash(center, radius, flashColor);
         AreaExplosion.Detonate(center, radius, maxDamage, minDamage, knockbackForce, physicsForce, owner);
         MultiplayerCamera.Shake(shakeDuration, shakeStrength);
     }

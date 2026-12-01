@@ -14,10 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerWeaponData
   displayName: Rocket Launcher
   randomVariants: []
+  cycleVariants: 0
+  cycleInterval: 0.6
   heldModelPrefab: {fileID: 0}
   heldModelOffset: {x: 0, y: 0, z: 0}
   projectilePrefab: {fileID: 4403668399832784954, guid: 11b20e307c767a94e83f3ecef57e630a, type: 3}
-  startingAmmo: 2
+  startingAmmo: 1
   fireCooldown: 1
   projectilesPerShot: 1
   spreadAngle: 0
