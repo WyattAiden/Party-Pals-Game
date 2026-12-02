@@ -159,7 +159,7 @@ MonoBehaviour:
   stopAtPlayers: 1
   canHitOwnerAfterBounce: 0
   beamWidth: 0.25
-  damagePerSecond: 12
+  damagePerSecond: 24
   damageTickInterval: 0.25
   slowTo: 1
   slowLinger: 0.3

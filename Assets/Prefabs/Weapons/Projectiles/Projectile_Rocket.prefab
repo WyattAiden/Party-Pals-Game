@@ -223,6 +223,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8297318375572776715, guid: ba0ea7d29c39969479930f5d6d143ea6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6338880963743247138}
+    - targetCorrespondingSourceObject: {fileID: 8297318375572776715, guid: ba0ea7d29c39969479930f5d6d143ea6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8057801385900021496}
   m_SourcePrefab: {fileID: 100100000, guid: ba0ea7d29c39969479930f5d6d143ea6, type: 3}
 --- !u!4 &3930236062560491664 stripped
 Transform:
@@ -246,10 +249,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d13592882e57eb742b40174a9b13f7f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HomingProjectile
-  turnRate: 220
-  armDelay: 0.15
+  turnRate: 110
+  turnRateGrowth: 50
+  maxTurnRate: 300
+  armDelay: 0.3
   lockRange: 30
-  lockConeAngle: 70
+  lockConeAngle: 40
+  steerVertically: 1
+  maxPitch: 60
+  climbAngle: 35
   lockOnIndicatorPrefab: {fileID: 5351305927570013830, guid: 38387724fb794f841b84bdbd699a6aeb, type: 3}
 --- !u!114 &6338880963743247138
 MonoBehaviour:
@@ -272,3 +280,23 @@ MonoBehaviour:
   shakeStrength: 0.6
   burstEffectPrefab: {fileID: 0}
   effectLifetime: 2
+  flashRadius: 1
+  flashColor: {r: 1, g: 0.35, b: 0.1, a: 0.9}
+--- !u!114 &8057801385900021496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8494890948844096571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36ee016bf723345418f2b575d155ca03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlastRadiusIndicator
+  radiusOverride: 0
+  color: {r: 1, g: 0.35, b: 0.1, a: 0.9}
+  fillAlpha: 0.15
+  ringWidth: 0.12
+  maxGroundDistance: 30
+  pulseSpeed: 3

@@ -9,6 +9,11 @@ public class GluePuddle : MonoBehaviour
     [Range(0.1f, 1f)] [SerializeField] private float slowTo = 0.6f;
     [Tooltip("How long the slow lingers after stepping out.")]
     [SerializeField] private float lingerTime = 0.4f;
+    [Header("Burn (off by default)")]
+    [Tooltip("Burn damage per second to anyone standing in the puddle, the shooter included. 0 = puddles only slow.")]
+    [SerializeField] private float burnDamagePerSecond = 0f;
+    [Tooltip("How long the puddle burn keeps going after stepping out.")]
+    [SerializeField] private float burnDuration = 1f;
     [SerializeField] private float lifetime = 6f;
     [Tooltip("Shrinks away over this many seconds at the end of its life.")]
     [SerializeField] private float shrinkTime = 1f;
@@ -71,6 +76,6 @@ public class GluePuddle : MonoBehaviour
     void OnTriggerStay(Collider other)
     {
         var status = other.GetComponentInParent<PlayerStatusEffects>();
-        if (status != null) status.ApplyGlue(0f, 0f, slowTo, lingerTime, null);
+        if (status != null) status.ApplyGlue(burnDamagePerSecond, burnDamagePerSecond > 0f ? burnDuration : 0f, slowTo, lingerTime, null);
     }
 }

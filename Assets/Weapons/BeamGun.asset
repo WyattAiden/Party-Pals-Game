@@ -14,10 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerWeaponData
   displayName: Beam Gun
   randomVariants: []
+  cycleVariants: 0
+  cycleInterval: 0.6
   heldModelPrefab: {fileID: 0}
   heldModelOffset: {x: 0, y: 0, z: 0}
   projectilePrefab: {fileID: 0}
-  startingAmmo: 2
+  startingAmmo: 1
   fireCooldown: 3.3
   projectilesPerShot: 1
   spreadAngle: 20

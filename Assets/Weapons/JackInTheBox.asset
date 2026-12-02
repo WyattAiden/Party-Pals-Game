@@ -13,12 +13,17 @@ MonoBehaviour:
   m_Name: JackInTheBox
   m_EditorClassIdentifier: Assembly-CSharp::PowerWeaponData
   displayName: Jack-in-the-Box
+  randomVariants: []
+  cycleVariants: 0
+  cycleInterval: 0.6
   heldModelPrefab: {fileID: 0}
+  heldModelOffset: {x: 0, y: 0, z: 0}
   projectilePrefab: {fileID: 0}
-  startingAmmo: 3
+  startingAmmo: 2
   fireCooldown: 0.6
   projectilesPerShot: 1
   spreadAngle: 20
   placeablePrefab: {fileID: 7940335212753078533, guid: 95fc5e42ae869e041b3e9e1d49a62919, type: 3}
   placeDistance: 0.9
+  attachedPrefab: {fileID: 0}
   maxHoldTime: 0

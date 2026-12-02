@@ -86,7 +86,12 @@ public class CannonBallSpawn : MonoBehaviour
 
         if (cart != null)
         {
-            cart.SetDirection(direction, cannonballSpeed);
+            // If the spawn point has a CartTrackPath, the cart follows the rails instead
+            CartTrackPath track = spawnPoint.GetComponent<CartTrackPath>();
+            if (track != null && track.TryGetRoute(out Vector3[] route))
+                cart.SetPath(route, cannonballSpeed);
+            else
+                cart.SetDirection(direction, cannonballSpeed);
         }
     }
 }
