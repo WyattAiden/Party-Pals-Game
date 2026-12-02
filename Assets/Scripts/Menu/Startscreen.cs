@@ -7,16 +7,15 @@ public class Startscreen : MonoBehaviour
 {
     private void RegisterPlayer()
     {
+        GameSettings.ResetMatch();
         Gamepad pad = Gamepad.current;
 
         if (pad == null)
         {
-
             return;
         }
 
         GameSettings.Players.Clear();
-        GameSettings.ResetMatch();
         GameSettings.AddPlayer("Gamepad", pad);
     }
 

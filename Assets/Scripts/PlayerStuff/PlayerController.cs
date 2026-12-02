@@ -86,6 +86,13 @@ public class PlayerController : MonoBehaviour
         if (!context.performed) return;
         if (isRunning) { PlaytestLogger.PressIgnored(gameObject, "Shoot", "running"); return; } // can't shoot while running
 
+        Health health = gameObject.GetComponent<Health>(); // can't shoot if dead
+        if (health != null && health.IsDead)
+        {
+            PlaytestLogger.PressIgnored(gameObject, "Shoot", "dead");
+            return;
+        }
+
         // Power weapon takes over the shot while the player has one
         if (weaponHandler != null && weaponHandler.HasPowerWeapon)
         {
