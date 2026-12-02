@@ -193,7 +193,9 @@ public class WallFader : MonoBehaviour
             for (int i = 0; i < shared.Length; i++)
             {
                 var m = shared[i];
-                if (m != null && m.shader != null && m.shader.name == "Standard")
+                // Only solid (Opaque) Standard materials: see-through ones (e.g. invisible walls) are left alone.
+                if (m != null && m.shader != null && m.shader.name == "Standard"
+                    && (!m.HasProperty("_Mode") || m.GetFloat("_Mode") == 0f))
                 {
                     var f = new Material(m) { name = m.name + " (WallFade)" };
                     int queue = m.renderQueue;
