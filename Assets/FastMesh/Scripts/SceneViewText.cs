@@ -1,5 +1,7 @@
 using UnityEngine;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 
 namespace FastMesh_Example
 {
@@ -10,6 +12,7 @@ namespace FastMesh_Example
         string text2 = "These 3D models, all created with \"Fast Mesh - 3D Asset Creation Tool\" (click)"; 
         Color backgroundColor = Color.white;
         Color textColor = Color.black; 
+#if UNITY_EDITOR
     
         private void OnEnable()
         {
@@ -52,6 +55,7 @@ namespace FastMesh_Example
             // GUILayout.EndArea();
             Handles.EndGUI();
         }
+#endif
     }
 }
 
