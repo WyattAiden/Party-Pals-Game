@@ -99,6 +99,9 @@ public class WallFader : MonoBehaviour
         foreach (var pi in PlayerInput.all)
         {
             if (pi == null || !pi.isActiveAndEnabled) continue;
+            // Dead players don't get a see-through area.
+            var health = pi.GetComponent<Health>();
+            if (health != null && health.IsDead) continue;
             Vector3 center, head;
             GetTargets(pi, out center, out head);
             CastTo(camPos, center);
