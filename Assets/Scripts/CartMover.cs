@@ -95,7 +95,7 @@ public class CartMover : MonoBehaviour
             transform.rotation = Quaternion.LookRotation(direction);
         }
 
-        transform.position = point - transform.rotation * modelBottomCentre;
+        transform.position = point - transform.rotation * Vector3.Scale(modelBottomCentre, transform.localScale);
     }
 
     private Vector3 PointOnPath(float distance)

@@ -16,6 +16,11 @@ public class CartTrackPath : MonoBehaviour
 
     [SerializeField] private List<Route> routes = new List<Route>();
 
+    [Tooltip("Size of the carts spawned here (1 = the Cart prefab's normal size). Use this when the level has been scaled.")]
+    [SerializeField] private float cartScale = 1f;
+
+    public float CartScale => cartScale;
+
     public bool TryGetRoute(out Vector3[] points)
     {
         points = null;
