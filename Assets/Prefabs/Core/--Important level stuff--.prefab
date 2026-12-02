@@ -591,7 +591,7 @@ MonoBehaviour:
   glueIcon: {fileID: 1253504490838406265}
   glueGunName: Glue Gun
   blastBoxIcon: {fileID: 1080412978253521718}
-  blastBoxName: Blast Box
+  blastBoxName: Jack-in-the-Box
   blastBoxAmmoDisplay: {fileID: 7712302899731582164}
   blastBoxAmmo:
   - {fileID: 8677154841762939810}
@@ -1661,7 +1661,7 @@ MonoBehaviour:
   glueIcon: {fileID: 6980272470954952515}
   glueGunName: Glue Gun
   blastBoxIcon: {fileID: 1438801954312151694}
-  blastBoxName: Blast Box
+  blastBoxName: Jack-in-the-Box
   blastBoxAmmoDisplay: {fileID: 8934391448832139769}
   blastBoxAmmo:
   - {fileID: 435945748668492535}
@@ -2663,7 +2663,7 @@ MonoBehaviour:
   glueIcon: {fileID: 3818160477539063244}
   glueGunName: Glue Gun
   blastBoxIcon: {fileID: 5768394099405139620}
-  blastBoxName: Blast Box
+  blastBoxName: Jack-in-the-Box
   blastBoxAmmoDisplay: {fileID: 5045914249564237921}
   blastBoxAmmo:
   - {fileID: 2910704176254124885}
@@ -3474,7 +3474,7 @@ MonoBehaviour:
   glueIcon: {fileID: 8363102039375340163}
   glueGunName: Glue Gun
   blastBoxIcon: {fileID: 3247428559626814180}
-  blastBoxName: Blast Box
+  blastBoxName: Jack-in-the-Box
   blastBoxAmmoDisplay: {fileID: 4450890190403231866}
   blastBoxAmmo:
   - {fileID: 2512867077686623856}
