@@ -4,13 +4,19 @@ using UnityEngine.UI;
 public class AmmoDisplay : MonoBehaviour
 {
     [Header("GlueGun")]
-    [SerializeField] private GameObject ammoGroup;
+    [SerializeField] private GameObject glueAmmoGroup;
     [SerializeField] private RectTransform plunger;
     [SerializeField] private Image glueStick;
     [SerializeField] private float plungerFullX;
     [SerializeField] private float plungerEmptyX;
-    [SerializeField] private Image weaponIcon;
+    [SerializeField] private Image glueIcon;
     [SerializeField] private string glueGunName;
+
+    [Header("BlastBox")]
+    [SerializeField] private Image blastBoxIcon;
+    [SerializeField] private string blastBoxName;
+    [SerializeField] private GameObject blastBoxAmmoDisplay;
+    [SerializeField] private Image[] blastBoxAmmo;
 
     private PlayerWeaponHandler weaponHandler;
 
@@ -18,23 +24,22 @@ public class AmmoDisplay : MonoBehaviour
     {
         weaponHandler = w;
         w.AmmoChanged += OnAmmoChanged;
-        ammoGroup.SetActive(false);
-        weaponIcon.gameObject.SetActive(false);
+        HideWeaponUI();
 
     }
 
     private void OnAmmoChanged(PowerWeaponData weapon, int ammo)
     {
-        if (weapon == null || weapon.displayName != glueGunName)
+        if (weapon == null)
         {
-            weaponIcon.gameObject.SetActive(false);
-            ammoGroup.SetActive(false);
+            HideWeaponUI();
             return;
         }
-        else
+        else if (weapon.displayName == glueGunName)
         {
-            weaponIcon.gameObject.SetActive(true);
-            ammoGroup.SetActive (true);
+            HideWeaponUI();
+            glueIcon.gameObject.SetActive(true);
+            glueAmmoGroup.SetActive(true);
 
             float t = (float)ammo / weapon.startingAmmo;
             glueStick.fillAmount = t;
@@ -44,6 +49,34 @@ public class AmmoDisplay : MonoBehaviour
             plunger.anchoredPosition = pos;
 
         }
+        else if (weapon.displayName == blastBoxName)
+        {
+            HideWeaponUI();
+            blastBoxIcon.gameObject.SetActive(true);
+            blastBoxAmmoDisplay.SetActive(true);
+            for (int i = 0; i < ammo && i < blastBoxAmmo.Length; i++)
+            {
+                blastBoxAmmo[i].gameObject.SetActive(true);
+            }
+
+        }
+        else
+        {
+            HideWeaponUI();
+        }
+    }
+
+    private void HideWeaponUI()
+    {
+        glueIcon.gameObject.SetActive(false);
+        glueAmmoGroup.SetActive(false);
+        blastBoxIcon.gameObject.SetActive(false);
+        blastBoxAmmoDisplay.SetActive(false);
+        foreach (var icon in blastBoxAmmo)
+        {
+            icon.gameObject.SetActive(false);
+        }
+
     }
 
     private void OnDestroy()
