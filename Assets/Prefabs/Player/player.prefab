@@ -248,6 +248,18 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: a686350a-5477-459c-bb02-d5f4d83c88fc
     m_ActionName: 'Gameplay/PushBack[/Keyboard/q]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: e7c4aeba-40ae-4f9a-aaf4-71441f0791d0
+    m_ActionName: 'Gameplay/ExtendAim[/Keyboard/t]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 77716802-67c9-413c-856d-370b16c17232
+    m_ActionName: 'Gameplay/ShrinkAim[/Keyboard/y]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 6da6bb9e-ee57-4177-8180-9cd2846a9a1e
+    m_ActionName: 'Gameplay/Interact[/Keyboard/e,/Keyboard/slash,/Keyboard/rightCtrl]'
   m_NeverAutoSwitchControlSchemes: 1
   m_DefaultControlScheme: 
   m_DefaultActionMap: Gameplay
@@ -317,7 +329,6 @@ MonoBehaviour:
   visuals: {fileID: 5428379274979856562}
   aimline: {fileID: 6329468530330640500}
   bodyRenderer: {fileID: 4108086922205317184}
-  healthBarCanvas: {fileID: 0}
 --- !u!114 &8650299634992715964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -339,8 +350,8 @@ MonoBehaviour:
   firePoint: {fileID: 5587249667997080775}
   fireCooldown: 0.5
   runSpeed: 10
-  dashSpeed: 20
-  dashDuration: 0.2
+  dashSpeed: 15
+  dashDuration: 0.07
   dashCooldown: 1
   knockbackDecay: 8
 --- !u!114 &-4287474654746257082
