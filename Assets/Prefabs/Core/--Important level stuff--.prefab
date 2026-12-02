@@ -3682,6 +3682,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: WinScreenCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 1576628799154684082, guid: 5aca10929ecbc6146aed439063ce4f4b, type: 3}
+      propertyPath: mapSprites.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1576628799154684082, guid: 5aca10929ecbc6146aed439063ce4f4b, type: 3}
+      propertyPath: 'mapSprites.Array.data[3]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 82a5ba19bad9bd743ab77827341ac597, type: 3}
+    - target: {fileID: 1576628799154684082, guid: 5aca10929ecbc6146aed439063ce4f4b, type: 3}
+      propertyPath: 'mapSprites.Array.data[4]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 2f0daf5a8fb2e2b4dae56750f0409026, type: 3}
+    - target: {fileID: 1576628799154684082, guid: 5aca10929ecbc6146aed439063ce4f4b, type: 3}
+      propertyPath: 'mapSprites.Array.data[5]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 8dc525d6c40e5014caafba753e974de2, type: 3}
+    - target: {fileID: 1576628799154684082, guid: 5aca10929ecbc6146aed439063ce4f4b, type: 3}
+      propertyPath: 'mapSprites.Array.data[6]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 71258397e6ee2604d9693e05249f715b, type: 3}
     - target: {fileID: 2169828298428110172, guid: 5aca10929ecbc6146aed439063ce4f4b, type: 3}
       propertyPath: m_SortingOrder
       value: 9
