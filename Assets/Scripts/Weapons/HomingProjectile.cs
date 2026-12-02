@@ -7,6 +7,10 @@ public class HomingProjectile : MonoBehaviour
 {
     [Tooltip("Degrees per second the rocket can turn. Lower = easier to dodge.")]
     [SerializeField] private float turnRate = 120f;
+    [Tooltip("Turn rate goes up by this many degrees/second every second, so circling gets tighter over time. Keep moving to escape; stand still and it catches you. 0 = turn rate never changes.")]
+    [SerializeField] private float turnRateGrowth = 0f;
+    [Tooltip("Turn rate stops growing at this value.")]
+    [SerializeField] private float maxTurnRate = 360f;
     [Tooltip("Flies straight for this long before it starts steering.")]
     [SerializeField] private float armDelay = 0.15f;
     [Tooltip("Players further than this are ignored.")]
@@ -58,7 +62,9 @@ public class HomingProjectile : MonoBehaviour
         if (steerVertically && climbAngle > 0f && PathBlocked(aim)) pitch = Mathf.Max(pitch, climbAngle); // fly up over cover
         pitch = Mathf.Clamp(pitch, -maxPitch, maxPitch);
         Quaternion want = Quaternion.LookRotation(flat.normalized, Vector3.up) * Quaternion.Euler(-pitch, 0f, 0f);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, want, turnRate * Time.deltaTime);
+        float steerTime = Mathf.Max(0f, Time.time - spawnTime - armDelay);
+        float rate = turnRateGrowth > 0f ? Mathf.Min(turnRate + turnRateGrowth * steerTime, Mathf.Max(turnRate, maxTurnRate)) : turnRate;
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, want, rate * Time.deltaTime);
     }
 
     // Is there scenery (not players) between the rocket and where it's aiming?

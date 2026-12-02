@@ -69,9 +69,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GluePuddle
   slowTo: 0.6
   lingerTime: 0.4
+  burnDamagePerSecond: 2
+  burnDuration: 1
   lifetime: 6
   shrinkTime: 1
   growTime: 0.15
+  growPerFeed: 0.08
+  maxSize: 1.8
 --- !u!1 &8093659881829001265
 GameObject:
   m_ObjectHideFlags: 0

@@ -234,7 +234,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b6989337c5a54b4bbedcfa5ead1b729, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BleedOnHit
-  bleedDamagePerSecond: 2.5
+  bleedDamagePerSecond: 1.5
   bleedDuration: 4
   stuckVisualPrefab: {fileID: 8712516530299757393, guid: 86fa1c8157361b44ca1e5027e25671e0, type: 3}
   embedDepth: 0.15

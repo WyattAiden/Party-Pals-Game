@@ -2,10 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-
-
-
-
 public class HealthPanel : MonoBehaviour
 {
     [Header("UI Elements")]
@@ -22,6 +18,7 @@ public class HealthPanel : MonoBehaviour
         health = h;
         h.Changed += OnChanged;
         Ring.color = color;
+        nameText.color = color;
         nameText.text = "Player " + number;
         panelArt.sprite = panelFrames[0];
     }

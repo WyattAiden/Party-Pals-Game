@@ -277,7 +277,13 @@ public class AsteroidSpinHazard : MonoBehaviour
         foreach (var p in FindObjectsByType<WeaponPickup>(FindObjectsSortMode.None))
             if (!p.transform.IsChildOf(transform) && IsAboveShip(p.transform.position)) pickups.Add(p);
         foreach (var g in FindObjectsByType<GluePuddle>(FindObjectsSortMode.None)) AddLoose(g.transform);
-        foreach (var s in FindObjectsByType<WeaponSpawnPoint>(FindObjectsSortMode.None)) AddLoose(s.transform);
+        // Spawn points are carried one by one: their parent group sits below the deck (at the world origin),
+        // so checking the group's position left them behind and new weapons appeared where the deck used to be.
+        foreach (var s in FindObjectsByType<WeaponSpawnPoint>(FindObjectsSortMode.None))
+        {
+            Transform sp = s.transform;
+            if (!sp.IsChildOf(transform) && !looseObjects.Contains(sp) && IsAboveShip(sp.position)) looseObjects.Add(sp);
+        }
         foreach (var mb in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
             if (mb is IPlacedByPlayer) AddLoose(mb.transform);
     }

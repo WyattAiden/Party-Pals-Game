@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSpawnPool
   entries:
   - pickupPrefab: {fileID: 1830103511000227535, guid: 58247ad5a8dead3488408d7f188dd419, type: 3}
-    weight: 1
+    weight: 3
   - pickupPrefab: {fileID: 2214565614187350462, guid: dfbaf5bfc233b684dadb77819c976426, type: 3}
-    weight: 1
+    weight: 2
   - pickupPrefab: {fileID: 5003849096432911174, guid: fe93f13482877404296fa0569e858252, type: 3}
-    weight: 1
+    weight: 4
   - pickupPrefab: {fileID: 919213614446093603, guid: 8ce99f3c5383a3541acfca7a3513dd06, type: 3}
-    weight: 1
+    weight: 3
   - pickupPrefab: {fileID: 9024329815881485461, guid: 03ed74b24915ffb48892d0ef38c66f30, type: 3}
-    weight: 1
+    weight: 2
   - pickupPrefab: {fileID: 8301580210513473141, guid: d095a5a2bea170a4090e72095e375f63, type: 3}
     weight: 1
   - pickupPrefab: {fileID: 4701175896020440345, guid: 77178c23e9c187a4986ffa14646e1133, type: 3}
