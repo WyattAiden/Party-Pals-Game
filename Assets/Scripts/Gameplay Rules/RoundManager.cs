@@ -153,6 +153,7 @@ public class RoundManager : MonoBehaviour
 
     public void LoadMenu()
     {
+        GameSettings.ResetMatch();
         SceneManager.LoadScene(menuSceneName);
     }
 
