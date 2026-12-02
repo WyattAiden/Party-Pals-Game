@@ -11,7 +11,7 @@ public static class GameSettings
     public static int[] scores = new int[4];
     public static int roundsPlayed;
     public static int totalRounds = 3;
-    public static string[] mapNames = { "WarLevel", "PirateLevel", "MakerLevel", "CityLevel 1", "WaterVillageLevel", "CaveLevel 3", "SpaceStationLevel" };
+    public static string[] mapNames = { "WarLevel", "PirateLevel", "MakerLevel", "CityLevel 1", "CaveLevel 3", "SpaceStationLevel" };
 
     public static void AddPlayer(string scheme, InputDevice device)
     {
