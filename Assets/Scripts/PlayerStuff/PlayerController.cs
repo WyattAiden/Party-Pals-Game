@@ -39,6 +39,7 @@ public class PlayerController : MonoBehaviour
 
     private CharacterController controller;
     private PlayerWeaponHandler weaponHandler;
+    private PlayerDefensiveHandler defensiveHandler;
     private PlayerStatusEffects statusEffects;
     public Vector2 MoveInput => moveInput;
     private Vector2 moveInput;
@@ -68,6 +69,7 @@ public class PlayerController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         weaponHandler = GetComponent<PlayerWeaponHandler>();
+        defensiveHandler = GetComponent<PlayerDefensiveHandler>();
         statusEffects = GetComponent<PlayerStatusEffects>();
     }
 
@@ -86,24 +88,25 @@ public class PlayerController : MonoBehaviour
         if (!context.performed) return;
         if (statusEffects != null && statusEffects.IsGrabbed) { PlaytestLogger.PressIgnored(gameObject, "Shoot", "grabbed"); return; } // held by a sticky hand
 
-        // Sticky hand is out: shoot again to yank whoever it grabbed (works even while running)
-        if (weaponHandler != null && weaponHandler.IsHandOut)
+        // Defensive weapon still out (e.g. sticky hand): shoot again to yank whoever it grabbed (works even while running)
+        if (defensiveHandler != null && defensiveHandler.IsBusy)
         {
-            if (weaponHandler.UseDefensive(firePoint, gameObject) == PlayerWeaponHandler.DefensiveUse.Pulled) Shot?.Invoke();
-            else PlaytestLogger.PressIgnored(gameObject, "Shoot", "sticky_hand_busy");
+            if (defensiveHandler.TryUse(firePoint, gameObject) == PlayerDefensiveHandler.UseResult.Pulled) Shot?.Invoke();
+            else PlaytestLogger.PressIgnored(gameObject, "Shoot", "defensive_busy");
             return;
         }
 
         if (isRunning) { PlaytestLogger.PressIgnored(gameObject, "Shoot", "running"); return; } // can't shoot while running
 
-        // Defensive weapon (one use) takes over the shot until it's used
-        if (weaponHandler != null && weaponHandler.Defensive != null)
+        // Defensive weapon takes over the shot (before the power weapon) until its uses run out
+        if (defensiveHandler != null && defensiveHandler.HasDefensiveWeapon)
         {
-            if (weaponHandler.UseDefensive(firePoint, gameObject) == PlayerWeaponHandler.DefensiveUse.Thrown)
+            if (defensiveHandler.TryUse(firePoint, gameObject) == PlayerDefensiveHandler.UseResult.Used)
             {
                 PlaytestLogger.Shot(gameObject);
                 Shot?.Invoke();
             }
+            else PlaytestLogger.PressIgnored(gameObject, "Shoot", "defensive_cooldown");
             return;
         }
 

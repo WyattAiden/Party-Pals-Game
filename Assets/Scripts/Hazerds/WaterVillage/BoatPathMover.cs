@@ -59,6 +59,7 @@ public class BoatPathMover : MonoBehaviour
     private readonly Collider[] overlapBuffer = new Collider[16];
     private readonly HashSet<CharacterController> riders = new HashSet<CharacterController>();
     private readonly HashSet<WeaponPickup> pickups = new HashSet<WeaponPickup>();
+    private readonly HashSet<DefensivePickup> defensivePickups = new HashSet<DefensivePickup>();
 
     private void Awake()
     {
@@ -138,11 +139,14 @@ public class BoatPathMover : MonoBehaviour
 
         riders.Clear();
         pickups.Clear();
+        defensivePickups.Clear();
         for (int i = 0; i < count; i++)
         {
             var hit = overlapBuffer[i];
             var pickup = hit.GetComponentInParent<WeaponPickup>();
             if (pickup != null) { pickups.Add(pickup); continue; } // weapon pickups on the deck
+            var defPickup = hit.GetComponentInParent<DefensivePickup>();
+            if (defPickup != null) { defensivePickups.Add(defPickup); continue; }
             if (hit.isTrigger) continue;
             var cc = hit.GetComponentInParent<CharacterController>();
             if (cc != null) riders.Add(cc);
@@ -164,6 +168,8 @@ public class BoatPathMover : MonoBehaviour
         }
 
         foreach (var pickup in pickups)
+            if (pickup != null) pickup.CarryWith(oldPos, transform.position, deltaRot);
+        foreach (var pickup in defensivePickups)
             if (pickup != null) pickup.CarryWith(oldPos, transform.position, deltaRot);
     }
 

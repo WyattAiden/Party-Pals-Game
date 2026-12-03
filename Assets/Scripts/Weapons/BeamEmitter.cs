@@ -148,6 +148,10 @@ public class BeamEmitter : MonoBehaviour, IPlacedByPlayer
             bounces++;
         }
 
+        // The beam sets off anything that can be shot down (e.g. rockets) along its whole path
+        for (int i = 1; i < points.Count; i++)
+            Projectile.ShootDownAlong(points[i - 1], points[i], beamWidth * 0.5f, owner);
+
         line.positionCount = points.Count;
         for (int i = 0; i < points.Count; i++) line.SetPosition(i, points[i]);
     }

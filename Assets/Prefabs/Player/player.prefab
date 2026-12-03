@@ -23,6 +23,7 @@ GameObject:
   - component: {fileID: 5802651828648839476}
   - component: {fileID: 8681321899328664148}
   - component: {fileID: 787206253858394611}
+  - component: {fileID: 2468106942219313555}
   m_Layer: 0
   m_Name: player
   m_TagString: Player
@@ -317,7 +318,6 @@ MonoBehaviour:
   visuals: {fileID: 5428379274979856562}
   aimline: {fileID: 6329468530330640500}
   bodyRenderer: {fileID: 4108086922205317184}
-  healthBarCanvas: {fileID: 0}
 --- !u!114 &8650299634992715964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -445,6 +445,20 @@ MonoBehaviour:
   bleedTickInterval: 0.5
   bleedOnlyWhileMoving: 1
   moveThreshold: 0.2
+--- !u!114 &2468106942219313555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4108086922205321148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5819690eea8998459e0faf0fd3f0609, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDefensiveHandler
+  weaponSocket: {fileID: 0}
+  allowSwapping: 0
 --- !u!1 &6929994614271055164
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3544628131059435833
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3784116076614834703}
+  - component: {fileID: 9121077207433884623}
+  m_Layer: 0
+  m_Name: RandomDefensiveSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3784116076614834703
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3544628131059435833}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9121077207433884623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3544628131059435833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86b5b7057bde72b4db3379bb2b2a0f39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomDefensiveSpawner
+  weapons:
+  - pickupPrefab: {fileID: 6298412011049530666, guid: 1caba87b631c3be4a8275bce6e02c909, type: 3}
+    rarity: 0
+  fallbackPool: {fileID: 11400000, guid: d89c2b97de3c1a841a7b26f461071825, type: 2}
+  commonWeight: 60
+  uncommonWeight: 25
+  rareWeight: 12
+  legendaryWeight: 3
+  avoidRepeats: 1
+  maxOnMap: 2
+  startingCount: 1
+  maxPerRound: 0
+  firstSpawnDelay: {x: 3, y: 6}
+  spawnInterval: {x: 6, y: 12}
+  pickupLifetime: 0
+  location: 0
+  pickupHeight: 1
+  minDistanceFromPlayers: 3
+  minDistanceBetweenPickups: 3
+  areaSize: {x: 30, y: 10, z: 30}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  maxSlope: 30
+  clearanceRadius: 0.6

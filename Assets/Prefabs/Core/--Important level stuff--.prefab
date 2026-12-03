@@ -364,6 +364,7 @@ GameObject:
   - component: {fileID: 4904653979186023988}
   - component: {fileID: 7797160225256093498}
   - component: {fileID: 8489091606178580918}
+  - component: {fileID: 2763407144658853649}
   m_Layer: 0
   m_Name: Panel_P4
   m_TagString: Untagged
@@ -438,6 +439,21 @@ MonoBehaviour:
   plungerEmptyX: 141.3
   weaponIcon: {fileID: 1253504490838406265}
   glueGunName: Glue Gun
+--- !u!114 &2763407144658853649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857688308850938495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90366fa48ae68ab4ca3d7e02d76eb10b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefensiveDisplay
+  group: {fileID: 0}
+  icon: {fileID: 0}
+  label: {fileID: 0}
 --- !u!1 &920429793736780959
 GameObject:
   m_ObjectHideFlags: 0
@@ -1125,6 +1141,7 @@ GameObject:
   - component: {fileID: 1322066881274543052}
   - component: {fileID: 5873167003978871394}
   - component: {fileID: 7736118965778478132}
+  - component: {fileID: 5249136999345182047}
   m_Layer: 0
   m_Name: Panel_P2
   m_TagString: Untagged
@@ -1199,6 +1216,21 @@ MonoBehaviour:
   plungerEmptyX: 141.3
   weaponIcon: {fileID: 6980272470954952515}
   glueGunName: Glue Gun
+--- !u!114 &5249136999345182047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2369824287079209143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90366fa48ae68ab4ca3d7e02d76eb10b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefensiveDisplay
+  group: {fileID: 0}
+  icon: {fileID: 0}
+  label: {fileID: 0}
 --- !u!1 &2855047798876858287
 GameObject:
   m_ObjectHideFlags: 0
@@ -1818,6 +1850,7 @@ GameObject:
   - component: {fileID: 2136777740127476691}
   - component: {fileID: 6418526295425136954}
   - component: {fileID: 2779143485862711548}
+  - component: {fileID: 8223752402696587763}
   m_Layer: 0
   m_Name: Panel_P3
   m_TagString: Untagged
@@ -1892,6 +1925,21 @@ MonoBehaviour:
   plungerEmptyX: 141.3
   weaponIcon: {fileID: 3818160477539063244}
   glueGunName: Glue Gun
+--- !u!114 &8223752402696587763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4219576297487591946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90366fa48ae68ab4ca3d7e02d76eb10b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefensiveDisplay
+  group: {fileID: 0}
+  icon: {fileID: 0}
+  label: {fileID: 0}
 --- !u!1 &4260210465061445842
 GameObject:
   m_ObjectHideFlags: 0
@@ -2340,6 +2388,7 @@ GameObject:
   - component: {fileID: 1695883429926147201}
   - component: {fileID: 7497409119083755980}
   - component: {fileID: 6772357575237880475}
+  - component: {fileID: 2594014914626206585}
   m_Layer: 0
   m_Name: Panel_P1
   m_TagString: Untagged
@@ -2414,6 +2463,21 @@ MonoBehaviour:
   plungerEmptyX: 141.3
   weaponIcon: {fileID: 8363102039375340163}
   glueGunName: Glue Gun
+--- !u!114 &2594014914626206585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5432903693992354747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90366fa48ae68ab4ca3d7e02d76eb10b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefensiveDisplay
+  group: {fileID: 0}
+  icon: {fileID: 0}
+  label: {fileID: 0}
 --- !u!1 &6185869213142102822
 GameObject:
   m_ObjectHideFlags: 0

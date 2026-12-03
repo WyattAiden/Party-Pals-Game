@@ -74,6 +74,7 @@ public class AsteroidSpinHazard : MonoBehaviour
     private readonly List<CharacterController> riders = new List<CharacterController>();
     private readonly List<Transform> looseObjects = new List<Transform>();
     private readonly List<WeaponPickup> pickups = new List<WeaponPickup>();
+    private readonly List<DefensivePickup> defensivePickups = new List<DefensivePickup>();
     private float nextCarryRefresh;
 
     // Camera framing
@@ -254,6 +255,10 @@ public class AsteroidSpinHazard : MonoBehaviour
         {
             if (p != null) p.CarryAround(pivot, delta);
         }
+        foreach (var p in defensivePickups)
+        {
+            if (p != null) p.CarryAround(pivot, delta);
+        }
 
         transform.rotation = delta * transform.rotation;
         Physics.SyncTransforms();
@@ -276,10 +281,18 @@ public class AsteroidSpinHazard : MonoBehaviour
         pickups.Clear();
         foreach (var p in FindObjectsByType<WeaponPickup>(FindObjectsSortMode.None))
             if (!p.transform.IsChildOf(transform) && IsAboveShip(p.transform.position)) pickups.Add(p);
+        defensivePickups.Clear();
+        foreach (var p in FindObjectsByType<DefensivePickup>(FindObjectsSortMode.None))
+            if (!p.transform.IsChildOf(transform) && IsAboveShip(p.transform.position)) defensivePickups.Add(p);
         foreach (var g in FindObjectsByType<GluePuddle>(FindObjectsSortMode.None)) AddLoose(g.transform);
         // Spawn points are carried one by one: their parent group sits below the deck (at the world origin),
         // so checking the group's position left them behind and new weapons appeared where the deck used to be.
         foreach (var s in FindObjectsByType<WeaponSpawnPoint>(FindObjectsSortMode.None))
+        {
+            Transform sp = s.transform;
+            if (!sp.IsChildOf(transform) && !looseObjects.Contains(sp) && IsAboveShip(sp.position)) looseObjects.Add(sp);
+        }
+        foreach (var s in FindObjectsByType<DefensiveSpawnPoint>(FindObjectsSortMode.None))
         {
             Transform sp = s.transform;
             if (!sp.IsChildOf(transform) && !looseObjects.Contains(sp) && IsAboveShip(sp.position)) looseObjects.Add(sp);

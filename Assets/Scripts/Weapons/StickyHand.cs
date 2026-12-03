@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-// Tweakable numbers for the Sticky Hand. Lives on a PowerWeaponData asset whose category is Defensive.
+// Tweakable numbers for the Sticky Hand. Lives on a DefensiveWeaponData asset (Type = Sticky Hand).
 [Serializable]
 public class StickyHandSettings
 {
@@ -42,7 +42,7 @@ public class StickyHandSettings
     public float ropeWidth = 0.07f;
 }
 
-// The thrown hand. Created by PlayerWeaponHandler when a Defensive weapon is used.
+// The thrown hand. Created by PlayerDefensiveHandler when a Sticky Hand is used.
 // Flying -> (hits a player) Holding -> (shoot again / time up) Pulling -> done
 //        -> (misses) Retracting -> done
 public class StickyHand : MonoBehaviour
@@ -212,6 +212,7 @@ public class StickyHand : MonoBehaviour
             }
 
             if (col.GetComponentInParent<WeaponPickup>() != null) continue;
+            if (col.GetComponentInParent<DefensivePickup>() != null) continue;
             if (col.GetComponent<Projectile>() != null) continue;
             if (col.GetComponent<GluePuddle>() != null) continue;
             if (hit.distance <= 0f) continue;          // something we started inside (e.g. the floor at point blank)
