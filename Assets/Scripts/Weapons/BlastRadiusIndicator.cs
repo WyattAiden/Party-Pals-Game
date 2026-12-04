@@ -28,7 +28,8 @@ public class BlastRadiusIndicator : MonoBehaviour
     void Start()
     {
         var blast = GetComponent<AreaBlastOnHit>();
-        radius = radiusOverride > 0f ? radiusOverride : (blast != null ? blast.Radius : 3f);
+        var mine = GetComponent<JackInTheBoxMine>();
+        radius = radiusOverride > 0f ? radiusOverride : (blast != null ? blast.Radius : (mine != null ? mine.ExplosionRadius : 3f));
         ring = BuildRing(radius, ringWidth, color, fillAlpha, out line, out fill);
         ring.SetActive(false);
     }
@@ -36,7 +37,7 @@ public class BlastRadiusIndicator : MonoBehaviour
     void LateUpdate()
     {
         if (ring == null) return;
-        if (!FindGround(transform.position, out var hit))
+        if (!FindGround(transform.position + Vector3.up * 1f, out var hit))
         {
             ring.SetActive(false);
             return;
@@ -45,7 +46,7 @@ public class BlastRadiusIndicator : MonoBehaviour
         ring.transform.SetPositionAndRotation(hit.point + hit.normal * 0.03f, Quaternion.FromToRotation(Vector3.up, hit.normal));
 
         // Pulse, and get stronger as the rocket gets closer to the ground
-        float height = Mathf.Clamp01(hit.distance / 8f);
+        float height = Mathf.Clamp01(hit.distance - 1f / 8f);
         float pulse = 0.75f + 0.25f * Mathf.Sin(Time.time * pulseSpeed * Mathf.PI * 2f);
         SetAlpha(line, fill, color.a * pulse * Mathf.Lerp(1f, 0.5f, height), fillAlpha * Mathf.Lerp(1f, 0.4f, height));
     }
@@ -61,6 +62,7 @@ public class BlastRadiusIndicator : MonoBehaviour
         float bestDist = float.MaxValue;
         foreach (var hit in Physics.RaycastAll(from, Vector3.down, maxGroundDistance, ~0, QueryTriggerInteraction.Ignore))
         {
+            if (hit.collider.transform.IsChildOf(transform)) continue;
             if (hit.collider.GetComponentInParent<Health>() != null) continue;     // players
             if (hit.collider.GetComponentInParent<Projectile>() != null) continue; // itself / other shots
             if (hit.distance < bestDist) { bestDist = hit.distance; best = hit; }
