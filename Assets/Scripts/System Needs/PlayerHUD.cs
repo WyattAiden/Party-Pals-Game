@@ -39,6 +39,8 @@ public class PlayerHUD : MonoBehaviour
             panel.gameObject.SetActive(true);
             panel.Setup(playerInput.GetComponent<Health>(), GameSettings.GetColors(index), index + 1);
             panel.GetComponent<AmmoDisplay>().Setup(playerInput.GetComponent<PlayerWeaponHandler>());
+            var defensiveDisplay = panel.GetComponent<DefensiveDisplay>();
+            if (defensiveDisplay != null) defensiveDisplay.Setup(playerInput.GetComponent<PlayerDefensiveHandler>());
             players.Add(playerInput.transform);
         }
     }

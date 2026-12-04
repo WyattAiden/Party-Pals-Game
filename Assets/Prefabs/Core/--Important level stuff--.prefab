@@ -515,6 +515,7 @@ GameObject:
   - component: {fileID: 7797160225256093498}
   - component: {fileID: 8489091606178580918}
   - component: {fileID: 4228771616432505791}
+  - component: {fileID: 5522977904606115073}
   m_Layer: 0
   m_Name: Panel_P4
   m_TagString: Untagged
@@ -610,6 +611,21 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &5522977904606115073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857688308850938495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90366fa48ae68ab4ca3d7e02d76eb10b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefensiveDisplay
+  group: {fileID: 0}
+  icon: {fileID: 0}
+  label: {fileID: 0}
 --- !u!1 &920429793736780959
 GameObject:
   m_ObjectHideFlags: 0
@@ -1605,6 +1621,7 @@ GameObject:
   - component: {fileID: 5873167003978871394}
   - component: {fileID: 7736118965778478132}
   - component: {fileID: 1865426391456522955}
+  - component: {fileID: 979717581913102369}
   m_Layer: 0
   m_Name: Panel_P2
   m_TagString: Untagged
@@ -1700,6 +1717,21 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &979717581913102369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2369824287079209143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90366fa48ae68ab4ca3d7e02d76eb10b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefensiveDisplay
+  group: {fileID: 0}
+  icon: {fileID: 0}
+  label: {fileID: 0}
 --- !u!1 &2855047798876858287
 GameObject:
   m_ObjectHideFlags: 0
@@ -2620,6 +2652,7 @@ GameObject:
   - component: {fileID: 6418526295425136954}
   - component: {fileID: 2779143485862711548}
   - component: {fileID: 1778905321186728027}
+  - component: {fileID: 948814748144240497}
   m_Layer: 0
   m_Name: Panel_P3
   m_TagString: Untagged
@@ -2715,6 +2748,21 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &948814748144240497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4219576297487591946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90366fa48ae68ab4ca3d7e02d76eb10b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefensiveDisplay
+  group: {fileID: 0}
+  icon: {fileID: 0}
+  label: {fileID: 0}
 --- !u!1 &4260210465061445842
 GameObject:
   m_ObjectHideFlags: 0
@@ -3444,6 +3492,7 @@ GameObject:
   - component: {fileID: 7497409119083755980}
   - component: {fileID: 6772357575237880475}
   - component: {fileID: 1800267549542959142}
+  - component: {fileID: 4598207025430487706}
   m_Layer: 0
   m_Name: Panel_P1
   m_TagString: Untagged
@@ -3539,6 +3588,21 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &4598207025430487706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5432903693992354747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90366fa48ae68ab4ca3d7e02d76eb10b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefensiveDisplay
+  group: {fileID: 0}
+  icon: {fileID: 0}
+  label: {fileID: 0}
 --- !u!1 &6185869213142102822
 GameObject:
   m_ObjectHideFlags: 0
