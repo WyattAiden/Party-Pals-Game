@@ -31,6 +31,10 @@ public class GluePuddle : MonoBehaviour
     private Vector3 fullScale;
     private float size = 1f;
     private float targetSize = 1f;
+    private GameObject owner;   // who shot the glue (so puddle burns count as their damage)
+
+    // Set by GlueOnHit when the puddle is made
+    public void SetOwner(GameObject shooter) => owner = shooter;
 
     // Nearest puddle within radius that's stuck to a surface facing the same way (so floor glue doesn't join wall glue)
     public static GluePuddle FindNear(Vector3 point, Vector3 normal, float radius)
@@ -76,6 +80,6 @@ public class GluePuddle : MonoBehaviour
     void OnTriggerStay(Collider other)
     {
         var status = other.GetComponentInParent<PlayerStatusEffects>();
-        if (status != null) status.ApplyGlue(burnDamagePerSecond, burnDamagePerSecond > 0f ? burnDuration : 0f, slowTo, lingerTime, null);
+        if (status != null) status.ApplyGlue(burnDamagePerSecond, burnDamagePerSecond > 0f ? burnDuration : 0f, slowTo, lingerTime, owner);
     }
 }

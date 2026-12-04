@@ -62,6 +62,7 @@ public class GlueOnHit : MonoBehaviour, IProjectileHitEffect
         if (near != null) { near.Feed(); return; }
 
         Quaternion rot = Quaternion.FromToRotation(Vector3.up, normal) * Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
-        Instantiate(puddlePrefab, point + normal * 0.02f, rot);
+        var puddle = Instantiate(puddlePrefab, point + normal * 0.02f, rot);
+        puddle.SetOwner(owner);
     }
 }
