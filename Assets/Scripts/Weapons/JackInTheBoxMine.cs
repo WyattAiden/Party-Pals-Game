@@ -27,6 +27,8 @@ public class JackInTheBoxMine : MonoBehaviour, IPlacedByPlayer
     [Tooltip("Visual only. Don't use a prefab that also deals damage (e.g. ExplosionParticle1) or players get hit twice.")]
     [SerializeField] private GameObject explosionEffectPrefab;
     [SerializeField] private float effectLifetime = 3f;
+    public float ExplosionRadius => explosionRadius;
+
 
     [Header("Parts (for animation)")]
     [Tooltip("Shaken during the wind-up.")]

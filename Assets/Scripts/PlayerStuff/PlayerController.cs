@@ -39,7 +39,6 @@ public class PlayerController : MonoBehaviour
 
     private CharacterController controller;
     private PlayerWeaponHandler weaponHandler;
-    private PlayerDefensiveHandler defensiveHandler;
     private PlayerStatusEffects statusEffects;
     public Vector2 MoveInput => moveInput;
     private Vector2 moveInput;
@@ -69,7 +68,6 @@ public class PlayerController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         weaponHandler = GetComponent<PlayerWeaponHandler>();
-        defensiveHandler = GetComponent<PlayerDefensiveHandler>();
         statusEffects = GetComponent<PlayerStatusEffects>();
     }
 
@@ -86,27 +84,12 @@ public class PlayerController : MonoBehaviour
     public void Shoot(InputAction.CallbackContext context)
     {
         if (!context.performed) return;
-        if (statusEffects != null && statusEffects.IsGrabbed) { PlaytestLogger.PressIgnored(gameObject, "Shoot", "grabbed"); return; } // held by a sticky hand
-
-        // Defensive weapon still out (e.g. sticky hand): shoot again to yank whoever it grabbed (works even while running)
-        if (defensiveHandler != null && defensiveHandler.IsBusy)
-        {
-            if (defensiveHandler.TryUse(firePoint, gameObject) == PlayerDefensiveHandler.UseResult.Pulled) Shot?.Invoke();
-            else PlaytestLogger.PressIgnored(gameObject, "Shoot", "defensive_busy");
-            return;
-        }
-
         if (isRunning) { PlaytestLogger.PressIgnored(gameObject, "Shoot", "running"); return; } // can't shoot while running
 
-        // Defensive weapon takes over the shot (before the power weapon) until its uses run out
-        if (defensiveHandler != null && defensiveHandler.HasDefensiveWeapon)
+        Health health = gameObject.GetComponent<Health>(); // can't shoot if dead
+        if (health != null && health.IsDead)
         {
-            if (defensiveHandler.TryUse(firePoint, gameObject) == PlayerDefensiveHandler.UseResult.Used)
-            {
-                PlaytestLogger.Shot(gameObject);
-                Shot?.Invoke();
-            }
-            else PlaytestLogger.PressIgnored(gameObject, "Shoot", "defensive_cooldown");
+            PlaytestLogger.PressIgnored(gameObject, "Shoot", "dead");
             return;
         }
 
@@ -137,7 +120,6 @@ public class PlayerController : MonoBehaviour
     public void Dash(InputAction.CallbackContext context)
     {
         if (!context.performed) return;
-        if (statusEffects != null && statusEffects.IsGrabbed) { PlaytestLogger.PressIgnored(gameObject, "Dash", "grabbed"); return; }
         if (isDashing || cooldownTimer > 0f)
         {
             PlaytestLogger.PressIgnored(gameObject, "Dash", isDashing ? "already_dashing" : "cooldown");
@@ -166,10 +148,6 @@ public class PlayerController : MonoBehaviour
 
         // Left stick: move in world space (stick up = +Z), independent of facing
         Vector3 move = Vector3.ClampMagnitude(new Vector3(moveInput.x, 0f, moveInput.y), 1f);
-
-        // Grabbed by a sticky hand: no walking or dashing (the hand drags them around instead)
-        bool grabbed = statusEffects != null && statusEffects.IsGrabbed;
-        if (grabbed) { move = Vector3.zero; isDashing = false; }
 
 
         // Right stick: face the direction it is pushed; keep last facing when released

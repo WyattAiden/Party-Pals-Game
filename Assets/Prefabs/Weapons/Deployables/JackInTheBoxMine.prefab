@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7639025816143766462}
   - component: {fileID: 5403665986615390638}
   - component: {fileID: 3588607219915901588}
+  - component: {fileID: 5872600040258578623}
   m_Layer: 0
   m_Name: JackInTheBoxMine
   m_TagString: Untagged
@@ -93,6 +94,24 @@ MonoBehaviour:
   lidHingeAxis: {x: 0, y: 1, z: 0}
   lidOpenAngle: 120
   faceCamera: 1
+--- !u!114 &5872600040258578623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7940335212753078533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36ee016bf723345418f2b575d155ca03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlastRadiusIndicator
+  radiusOverride: 0
+  color: {r: 1, g: 0.14567646, b: 0.10196078, a: 0.9}
+  fillAlpha: 0.15
+  ringWidth: 0.12
+  maxGroundDistance: 30
+  pulseSpeed: 3
 --- !u!1001 &1865786695414514641
 PrefabInstance:
   m_ObjectHideFlags: 0
