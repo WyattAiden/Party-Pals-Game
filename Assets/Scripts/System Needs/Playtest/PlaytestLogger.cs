@@ -28,10 +28,13 @@ using UnityEngine.SceneManagement;
 ///     pause          - pause menu open / resume / quit / load <scene>
 ///     press_ignored  - a Shoot/Dash press that did nothing (target = action, detail = reason)
 ///     dash           - a dash that actually happened
-///     hidden         - a player was hidden behind level geometry (value = seconds)
+///     hidden         - a player was hidden behind level geometry (value = seconds; the logger checks this itself
+///                      with raycasts from the camera, ignoring invisible colliders and other players)
 ///     offscreen      - a player was off the edge of the screen (value = seconds)
 ///     weapon_spawn / weapon_despawn / weapon_pickup / weapon_lost - power weapon life cycle
 ///     damage rows carry "weapon=<name>" when a power weapon did it; falls show as "Fell", War bombs as "Bomb"
+///     burn/bleed ticks with no source (e.g. the projectile is gone) count for whoever last hit that player
+///     killing yourself shows as "self" in death rows and in "killed by"
 ///   events.csv also gets two responsiveness events, measured every frame:
 ///     move_response - ms from pushing the left stick (from rest) until the player is actually moving
 ///     aim_response  - ms from a right-stick flick (new direction) until the player faces it
@@ -365,6 +368,7 @@ public class PlaytestLogger : MonoBehaviour
             foreach (var action in input.actions)
             {
                 if (action.type != InputActionType.Button) continue;
+                if (action.name == "Cancel") continue; // menu "back" button: same button as Dash, so it doubled every dash
                 string actionName = action.name;
                 Action<InputAction.CallbackContext> handler = _ => OnPress(info, actionName);
                 action.performed += handler;
@@ -512,22 +516,27 @@ public class PlaytestLogger : MonoBehaviour
 
     void OnDamaged(PlayerInfo victim, float amount, GameObject source)
     {
-        var attacker = source != null ? FindPlayer(source) : null;
+        bool tick = tickDamage;
+        // A burn/bleed tick with no source still comes from whoever last hit this player
+        bool inherited = source == null && tick && victim.lastHitBy != "" && victim.lastHitBy != "unknown";
+        var attacker = source != null ? FindPlayer(source)
+                     : inherited ? roundPlayers.Find(p => p.Label == victim.lastHitBy) : null;
         string src = attacker != null ? attacker.Label
+                   : inherited ? victim.lastHitBy
                    : source == null ? "unknown"
                    : source.GetComponent<DeathPlane>() != null ? "Fell"
                    : source.GetComponent<DuelShooter.Explosion>() != null ? "Bomb"
                    : CleanName(source.name);
         victim.lastHitBy = src;
-        string weapon = attacker != null ? ActiveWeapon(attacker, WeaponLingerTime) : "";
+        string weapon = inherited ? victim.lastHitWeapon
+                      : attacker != null ? ActiveWeapon(attacker, WeaponLingerTime) : "";
         victim.lastHitWeapon = weapon;
-        if (weapon != "" && attacker != victim)
+        if (weapon != "" && attacker != null && attacker != victim)
         {
             W(weapon).damage += amount;
             T(attacker.id).weaponDamage += amount;
         }
 
-        bool tick = tickDamage;
         T(victim.id).damageTaken += amount;
         if (attacker != null && attacker != victim)
         {
@@ -550,7 +559,9 @@ public class PlaytestLogger : MonoBehaviour
     void OnDied(PlayerInfo victim)
     {
         lastDeathTime = Now;
-        string killer = string.IsNullOrEmpty(victim.lastHitBy) ? "unknown" : victim.lastHitBy;
+        string killer = string.IsNullOrEmpty(victim.lastHitBy) ? "unknown"
+                      : victim.lastHitBy == victim.Label ? "self"
+                      : victim.lastHitBy;
         var vt = T(victim.id);
         vt.deaths++;
         vt.killedBy[killer] = vt.killedBy.TryGetValue(killer, out var n) ? n + 1 : 1;
@@ -600,8 +611,8 @@ public class PlaytestLogger : MonoBehaviour
             if (Now > 3f && !froze && !justLoaded && Application.isFocused) // ignore startup, loads and freezes
             {
                 fpsSum += fps; fpsSamples++;
-                fpsWorst = Mathf.Min(fpsWorst, fps);
-                if (roundActive) { roundFpsSum += fps; roundFpsSamples++; }
+                // Worst second only counts during rounds: menu hitches (e.g. the ready screen loading) aren't gameplay
+                if (roundActive) { roundFpsSum += fps; roundFpsSamples++; fpsWorst = Mathf.Min(fpsWorst, fps); }
             }
             perfTimer = 0f; perfFrames = 0; perfWorstFrame = 0f;
             events.Flush(); positions.Flush(); perf.Flush(); sticks.Flush();
@@ -665,9 +676,10 @@ public class PlaytestLogger : MonoBehaviour
             if (speed >= MovingSpeed) t.movingTime += dt;
 
             // --- can people see this player? ---
-            bool hidden = p.occ != null && p.occ.IsHidden;
-            string screen = "in";
             var cam = Camera.main;
+            // The pointer indicator isn't on the player prefab any more, so check the camera's view here
+            bool hidden = p.occ != null ? p.occ.IsHidden : IsHiddenFromCamera(p, cam);
+            string screen = "in";
             if (cam != null)
             {
                 Vector3 vp = cam.WorldToViewportPoint(p.input.transform.position + Vector3.up);
@@ -728,6 +740,39 @@ public class PlaytestLogger : MonoBehaviour
                     running ? "1" : "0", dashing ? "1" : "0", glued ? "1" : "0", hidden ? "1" : "0", screen));
             }
         }
+    }
+
+    static readonly RaycastHit[] occHits = new RaycastHit[16];
+
+    /// <summary>True when visible level geometry blocks the camera's view of at least 2 of 3 points on the player.</summary>
+    bool IsHiddenFromCamera(PlayerInfo p, Camera cam)
+    {
+        if (cam == null || p.cc == null) return false;
+        Bounds b = p.cc.bounds;
+        Vector3 from = cam.transform.position;
+        int blocked = 0;
+        if (Blocked(from, b.center)) blocked++;
+        if (Blocked(from, b.center + Vector3.up * b.extents.y * 0.8f)) blocked++;
+        if (blocked == 1 && Blocked(from, b.center - Vector3.up * b.extents.y * 0.8f)) blocked++; // 3rd point only when it decides
+        return blocked >= 2;
+    }
+
+    static bool Blocked(Vector3 from, Vector3 to)
+    {
+        Vector3 d = to - from;
+        float len = d.magnitude;
+        if (len < 0.01f) return false;
+        int n = Physics.RaycastNonAlloc(from, d / len, occHits, len - 0.1f, ~0, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < n; i++)
+        {
+            var c = occHits[i].collider;
+            if (c == null || c.GetComponentInParent<PlayerInput>() != null) continue; // players don't hide players
+            var r = c.GetComponent<Renderer>();
+            if (r == null) r = c.GetComponentInChildren<Renderer>();
+            if (r == null || !r.enabled) continue;                                    // invisible walls don't hide anyone
+            return true;
+        }
+        return false;
     }
 
     void EndSpan(PlayerInfo p, ref float since, string type, float now)
@@ -823,7 +868,7 @@ public class PlaytestLogger : MonoBehaviour
         sb.AppendLine($"Session length: {FormatTime(Now)}   Rounds finished: {roundsFinished}   Left early: {roundsAbandoned}");
         if (fpsSamples > 0)
             sb.AppendLine($"Average FPS: {fpsSum / fpsSamples:0}   In rounds: {(roundFpsSamples > 0 ? (roundFpsSum / roundFpsSamples).ToString("0", Inv) : "-")}   " +
-                          $"Worst second: {fpsWorst:0} FPS   Freezes over {FreezeFrameSec:0} s (not counted): {freezes}");
+                          $"Worst second in a round: {(roundFpsSamples > 0 ? fpsWorst.ToString("0", Inv) : "-")} FPS   Freezes over {FreezeFrameSec:0} s (not counted): {freezes}");
         if (pauses > 0 || bookmarks > 0)
             sb.AppendLine($"Pause menu opened: {pauses} (quit from it: {pauseQuits})   Bookmarks (F10): {bookmarks}");
         sb.AppendLine();
@@ -863,7 +908,7 @@ public class PlaytestLogger : MonoBehaviour
             foreach (var kv in weaponStats.OrderByDescending(k => k.Value.pickups))
             {
                 var w = kv.Value;
-                sb.AppendLine($"  {kv.Key,-20} spawned {w.spawned}, picked up {w.pickups}, despawned unused {w.despawned}, " +
+                sb.AppendLine($"  {kv.Key,-20} spawned {w.spawned}, picked up {w.pickups}, timed out {w.despawned}, left on the map {Mathf.Max(0, w.spawned - w.pickups - w.despawned)}, " +
                               $"shots {w.shots}, damage {w.damage:0}, kills {w.kills}");
             }
         }
