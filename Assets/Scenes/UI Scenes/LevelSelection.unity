@@ -556,7 +556,7 @@ GameObject:
   - component: {fileID: 531949663}
   - component: {fileID: 531949662}
   m_Layer: 5
-  m_Name: StartButton (3)
+  m_Name: CityStreets
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -763,7 +763,7 @@ GameObject:
   - component: {fileID: 579320505}
   - component: {fileID: 579320504}
   m_Layer: 5
-  m_Name: StartButton
+  m_Name: WarZoneButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1042,7 +1042,7 @@ GameObject:
   - component: {fileID: 1121027126}
   - component: {fileID: 1121027125}
   m_Layer: 5
-  m_Name: StartButton (4)
+  m_Name: CandyCave
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1240,7 +1240,7 @@ GameObject:
   - component: {fileID: 1575073997}
   - component: {fileID: 1575073996}
   m_Layer: 5
-  m_Name: StartButton (1)
+  m_Name: MakerDesk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1444,7 +1444,7 @@ GameObject:
   - component: {fileID: 1657534791}
   - component: {fileID: 1657534790}
   m_Layer: 5
-  m_Name: StartButton (2)
+  m_Name: PirateShip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
