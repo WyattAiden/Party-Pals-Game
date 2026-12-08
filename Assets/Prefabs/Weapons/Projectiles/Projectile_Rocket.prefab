@@ -249,15 +249,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d13592882e57eb742b40174a9b13f7f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HomingProjectile
-  turnRate: 110
-  turnRateGrowth: 50
-  maxTurnRate: 300
+  turnRate: 75
+  turnRateGrowth: 20
+  maxTurnRate: 160
   armDelay: 0.3
   lockRange: 30
   lockConeAngle: 40
   steerVertically: 1
-  maxPitch: 60
-  climbAngle: 35
+  pitchTurnRate: 40
+  maxPitch: 35
+  climbAngle: 25
   lockOnIndicatorPrefab: {fileID: 5351305927570013830, guid: 38387724fb794f841b84bdbd699a6aeb, type: 3}
 --- !u!114 &6338880963743247138
 MonoBehaviour:
