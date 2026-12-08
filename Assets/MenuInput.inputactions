@@ -51,6 +51,17 @@
                 },
                 {
                     "name": "",
+                    "id": "2230480b-da4c-4b92-9555-7b4a0f31886c",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "MenuNavigate",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "a563a6fd-6164-4801-91c1-c59bd963bc01",
                     "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
