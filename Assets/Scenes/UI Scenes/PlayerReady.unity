@@ -592,7 +592,6 @@ RectTransform:
   - {fileID: 370487328}
   - {fileID: 1733682687}
   - {fileID: 334038871}
-  - {fileID: 907344095}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1463,7 +1462,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 429085013}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2596578586019835410, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
       propertyPath: m_Name
@@ -1511,7 +1510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6610245174452790931, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.41382
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6610245174452790931, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1531,11 +1530,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6610245174452790931, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 1817.9581
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6610245174452790931, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1127.965
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6610245174452790931, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1554,11 +1553,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
---- !u!224 &907344095 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 6610245174452790931, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
-  m_PrefabInstance: {fileID: 907344094}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &941588506
 GameObject:
   m_ObjectHideFlags: 0
@@ -2940,5 +2934,6 @@ SceneRoots:
   - {fileID: 743202124}
   - {fileID: 2055003366}
   - {fileID: 429085013}
+  - {fileID: 907344094}
   - {fileID: 305311000}
   - {fileID: 1114155474}
