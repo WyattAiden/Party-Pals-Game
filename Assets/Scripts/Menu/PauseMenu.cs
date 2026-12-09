@@ -2,12 +2,21 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 
 public class PauseMenu : MonoBehaviour
 {
     [Header("pause menu")]
     [SerializeField] private GameObject pauseScreen;
     [SerializeField] private GameObject firstSelectedButton;
+    [SerializeField] private GameObject optionsButton;
+    private GameObject lastSelectedButton;
+
+    [Header("Options menu")]
+    [SerializeField] private GameObject optionsScreen;
+    [SerializeField] private GameObject[] pages;
+    [SerializeField] private GameObject gameplayTab;
+
     private bool isPaused;
 
 
@@ -35,7 +44,12 @@ public class PauseMenu : MonoBehaviour
         isPaused = false;
         Time.timeScale = 1f;
         pauseScreen.SetActive(false);
+        optionsScreen.SetActive(false);
         PlaytestLogger.Pause("resume");
+        if (lastSelectedButton != null)
+        {
+            EventSystem.current.SetSelectedGameObject(lastSelectedButton);
+        }
     }
 
     private void PauseGame()
@@ -44,7 +58,9 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 0f;
         PlaytestLogger.Pause("open");
         pauseScreen.SetActive(true);
+        lastSelectedButton = EventSystem.current.currentSelectedGameObject;
         firstSelectedButton.GetComponent<Button>().Select();
+
 
     }
 
@@ -55,7 +71,31 @@ public class PauseMenu : MonoBehaviour
         LoadSceneByName("StartScreen");
     }
 
+    public void ShowPage(int index)
+    {
+        for (int i = 0; i < pages.Length; i++)
+        {
+            pages[i].SetActive(i == index);
+        }
+        
+    }
 
+    public void OpenOptions()
+    {
+        pauseScreen.SetActive(false);
+        optionsScreen.SetActive(true);
+        ShowPage(0);
+        gameplayTab.SetActive(true);
+        EventSystem.current.SetSelectedGameObject(gameplayTab);
+    }
+
+    public void CloseOptions()
+    {
+        optionsScreen.SetActive(false);
+        gameplayTab.SetActive(false);
+        pauseScreen.SetActive(true);
+        EventSystem.current.SetSelectedGameObject(optionsButton);
+    }
     public void LoadSceneByName(string sceneName)
     {
         if (sceneName != "StartScreen") PlaytestLogger.Pause("load " + sceneName);
