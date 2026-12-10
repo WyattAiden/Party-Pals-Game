@@ -365,7 +365,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &334038871
 RectTransform:
   m_ObjectHideFlags: 0
@@ -460,8 +460,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -652}
-  m_SizeDelta: {x: 546.4, y: 634}
+  m_AnchoredPosition: {x: 0, y: 294}
+  m_SizeDelta: {x: 610.9, y: 546.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &370487329
 MonoBehaviour:
@@ -485,9 +485,9 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.30997294, g: 0.30997294, b: 0.30997294, a: 1}
+    m_HighlightedColor: {r: 0.3198509, g: 1, b: 0.081131995, a: 0.76862746}
     m_PressedColor: {r: 0.61635214, g: 0.61635214, b: 0.61635214, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.37818015, g: 1, b: 0, a: 0.6862745}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -539,7 +539,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: da607cd1b9728d54c92142699715dafb, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5dfd2aad008b3374495976a92f82ec99, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -592,7 +592,6 @@ RectTransform:
   - {fileID: 370487328}
   - {fileID: 1733682687}
   - {fileID: 334038871}
-  - {fileID: 907344095}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -773,7 +772,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 36}
+  m_AnchoredPosition: {x: -11, y: -15}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &465764977
@@ -796,7 +795,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: READY
+  m_text: "Start \nthe\nShow!!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -829,7 +828,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -1463,7 +1462,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 429085013}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2596578586019835410, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
       propertyPath: m_Name
@@ -1511,7 +1510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6610245174452790931, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.41382
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6610245174452790931, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1531,11 +1530,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6610245174452790931, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 1817.9581
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6610245174452790931, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1127.965
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6610245174452790931, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1554,11 +1553,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
---- !u!224 &907344095 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 6610245174452790931, guid: 57b56c574b816d344a70309919a1bcda, type: 3}
-  m_PrefabInstance: {fileID: 907344094}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &941588506
 GameObject:
   m_ObjectHideFlags: 0
@@ -2940,5 +2934,6 @@ SceneRoots:
   - {fileID: 743202124}
   - {fileID: 2055003366}
   - {fileID: 429085013}
+  - {fileID: 907344094}
   - {fileID: 305311000}
   - {fileID: 1114155474}

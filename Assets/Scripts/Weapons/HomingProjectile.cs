@@ -19,6 +19,8 @@ public class HomingProjectile : MonoBehaviour
     [SerializeField] private float lockConeAngle = 70f;
     [Tooltip("Also steer up and down (e.g. to reach players on higher or lower ground). Off = stays at launch height.")]
     [SerializeField] private bool steerVertically = true;
+    [Tooltip("Degrees per second it can tilt up/down. Lower = smoother, less bobbing up and down.")]
+    [SerializeField] private float pitchTurnRate = 45f;
     [Tooltip("Steepest climb/dive angle, so it doesn't loop straight up or down.")]
     [Range(0f, 89f)] [SerializeField] private float maxPitch = 60f;
     [Tooltip("If scenery blocks the straight line to the target, climb at least this steeply (degrees) until the path is clear. 0 = off.")]
@@ -61,10 +63,17 @@ public class HomingProjectile : MonoBehaviour
         float pitch = Mathf.Atan2(to.y, flat.magnitude) * Mathf.Rad2Deg;
         if (steerVertically && climbAngle > 0f && PathBlocked(aim)) pitch = Mathf.Max(pitch, climbAngle); // fly up over cover
         pitch = Mathf.Clamp(pitch, -maxPitch, maxPitch);
-        Quaternion want = Quaternion.LookRotation(flat.normalized, Vector3.up) * Quaternion.Euler(-pitch, 0f, 0f);
         float steerTime = Mathf.Max(0f, Time.time - spawnTime - armDelay);
         float rate = turnRateGrowth > 0f ? Mathf.Min(turnRate + turnRateGrowth * steerTime, Mathf.Max(turnRate, maxTurnRate)) : turnRate;
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, want, rate * Time.deltaTime);
+
+        // Turn left/right and up/down separately, so up/down can be slower and smoother
+        Vector3 fwd = transform.forward;
+        float curYaw = Mathf.Atan2(fwd.x, fwd.z) * Mathf.Rad2Deg;
+        float curPitch = Mathf.Asin(Mathf.Clamp(fwd.y, -1f, 1f)) * Mathf.Rad2Deg;
+        float wantYaw = Mathf.Atan2(flat.x, flat.z) * Mathf.Rad2Deg;
+        float newYaw = Mathf.MoveTowardsAngle(curYaw, wantYaw, rate * Time.deltaTime);
+        float newPitch = Mathf.MoveTowards(curPitch, pitch, Mathf.Min(pitchTurnRate, rate) * Time.deltaTime);
+        transform.rotation = Quaternion.Euler(-newPitch, newYaw, 0f);
     }
 
     // Is there scenery (not players) between the rocket and where it's aiming?
